@@ -1299,6 +1299,37 @@ background:
 }
 
 
+/* état normal : sceau visible */
+.seal{
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity .25s ease;
+}
+
+/* pendant la rotation : sceau caché */
+.envelope-wrap.spinning .seal{
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ouverture finale : sceau disparaît définitivement */
+.envelope.open .seal{
+  animation:none;
+  transform:
+    translate(-50%,-200%)
+    rotateZ(12deg)
+    scale(.5);
+  opacity:0;
+  transition:all 1.1s cubic-bezier(.22,.61,.36,1);
+}
+
+/* état intermédiaire : fin rotation */
+.envelope.ready .seal{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
 </style>
 </head>
 
@@ -1614,7 +1645,7 @@ function openEnvelope(){
   const wrap = document.getElementById("envWrap");
   const sound = document.getElementById("waxSound");
 
-  // 🔊 son cire
+  // son cire
   try{
     if(sound){
       sound.currentTime = 0;
@@ -1623,37 +1654,31 @@ function openEnvelope(){
     }
   }catch(e){}
 
-  // stop animation flottante (si tu en as une)
-  if(env) env.style.animation = "none";
+  // rotation
+  wrap.classList.add("spinning");
 
-  // rotation du wrapper (si présent)
-  if(wrap) wrap.classList.add("spinning");
-
-  // après rotation → ouverture enveloppe
+  // 🔄 fin rotation → sceau revient
   setTimeout(()=>{
-    if(wrap) wrap.classList.remove("spinning");
-    if(env) env.classList.add("open");
+    wrap.classList.remove("spinning");
+    env.classList.add("ready");
   },1600);
 
-  // après ouverture → lettre
-setTimeout(()=>{
-  const scene = document.getElementById("scene");
+  // 📬 ouverture après un court délai
+  setTimeout(()=>{
+    env.classList.remove("ready");
+    env.classList.add("open");
+  },1900);
 
-  // 🔥 TUE la scène (clé iOS)
-  if(scene){
-    scene.style.display = "none";
-  }
+  // lettre
+  setTimeout(()=>{
+    const scene = document.getElementById("scene");
+    if(scene) scene.style.display = "none";
 
-  // 🔥 reset scroll / body
-  document.body.style.overflow = "auto";
-  document.body.style.height = "auto";
+    document.body.style.overflow = "auto";
+    document.body.style.height = "auto";
 
-  // 🔥 afficher la lettre
-  openLetter();
-
-},3000);
-
-
+    openLetter();
+  },3000);
 }
 
 function openLetter(){
