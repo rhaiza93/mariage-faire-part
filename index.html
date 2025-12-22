@@ -720,64 +720,38 @@ color: var(--gold-soft);
    LETTRE – CARTE LUXE
 ================================ */
 
+@keyframes softGlow{
+  0%,100%{box-shadow:0 40px 90px rgba(0,0,0,.28)}
+  50%{box-shadow:0 45px 100px rgba(0,0,0,.35)}
+}
+
 .letter-card{
   position: relative;
+  overflow: hidden;
 
   width: 380px;
   max-width: 92vw;
-  min-height: 520px;
 
-  padding: 38px 32px 42px;
+  padding: 44px 36px 46px;
 
-  /* 📜 Papier ivoire texturé */
-background:
-  /* lumière satinée */
-  radial-gradient(
-    circle at 30% 20%,
-    rgba(255,255,255,.75),
-    transparent 45%
-  ),
-  radial-gradient(
-    circle at 70% 80%,
-    rgba(255,255,255,.45),
-    transparent 55%
-  ),
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,.85), transparent 45%),
+    radial-gradient(circle at 70% 80%, rgba(255,255,255,.55), transparent 55%),
+    linear-gradient(180deg, #fffefb 0%, #fdf5e6 100%);
 
-  /* papier ivoire */
-  linear-gradient(
-    180deg,
-    #fffdf8 0%,
-    #fdf6e8 100%
-  ),
+  border-radius: 16px;
 
-  /* micro grain */
-  repeating-linear-gradient(
-    45deg,
-    rgba(0,0,0,.015),
-    rgba(0,0,0,.015) 1px,
-    transparent 1px,
-    transparent 6px
-  );
-
-  border-radius: 12px;
-
-  /* filet doré */
-  border: 1px solid #d6bf86;
-
-  /* profondeur luxe */
+  /* 💎 double bordure dorée */
+  border: 1px solid #c8a951;
   box-shadow:
-    0 40px 90px rgba(0,0,0,.30),
-    inset 0 1px 0 rgba(255,255,255,.65);
+    inset 0 0 0 3px rgba(200,169,81,.28),
+    inset 0 0 0 6px rgba(255,255,255,.9),
+    0 45px 100px rgba(0,0,0,.28),
+    inset 0 1px 0 rgba(255,255,255,.85);
 
   text-align: center;
-
-  /* animation apparition */
-  opacity: 0;
-  transform: translateY(30px);
-  transition:
-    opacity .6s ease,
-    transform .8s cubic-bezier(.22,.61,.36,1);
 }
+
 
 .letter-card{
   opacity: 0;
@@ -847,6 +821,18 @@ background:
   opacity:.4;
 }
 
+.letter-ornament{
+  width: 60px;
+  height: 1px;
+  margin: 14px auto;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #c8a951,
+    transparent
+  );
+  opacity: .8;
+}
 
 
 /* CALLIGRAPHIE ARABE */
@@ -876,11 +862,19 @@ background:
 }
 
 .letter-names{
-  font-size: 2.4rem;
-  letter-spacing: 1px;
-  margin: 18px 0 6px;
-  text-shadow: 0 1px 0 rgba(255,255,255,.6);
+  font-family:'Playfair Display', serif;
+  font-size: 2.6rem;
+  letter-spacing: 1.2px;
+  margin: 20px 0 8px;
+
+  color: #a88b4f;
+
+  text-shadow:
+    0 1px 0 rgba(255,255,255,.6),
+    0 3px 6px rgba(0,0,0,.18),
+    0 8px 16px rgba(0,0,0,.12);
 }
+
 
 
 .letter-names span{
@@ -898,14 +892,16 @@ background:
 
 
 .letter-date{
-  margin-top:16px;
-  font-weight:500;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
+
 .letter-time{
-  font-size:.85rem;
-  letter-spacing:2px;
-  color:#8f846e;
+  font-size: .8rem;
+  letter-spacing: 3px;
+  opacity: .8;
 }
 
 .letter-footer{
@@ -1347,10 +1343,78 @@ background:
     0 2px 4px rgba(0,0,0,.15);
 }
 
+.letter-address{
+  font-size: .75rem;
+  letter-spacing: 1px;
+  line-height: 1.5;
+  margin: 10px 0 14px;
+  color: #8f846e;
+}
+
+/* ===============================
+   COINS HAUTS – VERSION FINALE
+================================ */
+
+.letter-card .corner{
+  position:absolute;
+  width:90px;
+  height:90px;
+  pointer-events:none;
+  opacity:.95;
+  z-index:10;
+  background-size:contain;
+  background-repeat:no-repeat;
+}
+
+/* HAUT GAUCHE */
+.letter-card .corner-tl{
+  top:0;
+  left:0;
+  background-image:url("img/bordure_a_g.png");
+}
+
+/* HAUT DROIT */
+.letter-card .corner-tr{
+  top:0;
+  right:0;
+  background-image:url("img/bordure_a_d.png");
+}
+
+/* mobile */
+@media (max-width:768px){
+  .letter-card .corner{
+    width:70px;
+    height:70px;
+  }
+}
+
+.letter-continue{
+  opacity: .9;                 /* 🔥 plus visible */
+  letter-spacing: 4px;         /* plus présent */
+}
+
+/* filet plus visible */
+.letter-continue::before{
+  width: 72px;                 /* 🔥 plus long */
+  opacity: .9;
+}
+
+/* interaction claire */
+.letter-continue:hover{
+  opacity: 1;
+}
+
+@keyframes continuePulse{
+  0%,100%{ opacity:.7 }
+  50%{ opacity:1 }
+}
+
+.letter-continue{
+  animation: continuePulse 3s ease-in-out infinite;
+}
 
 </style>
 </head>
-
 
 <body>
 
@@ -1381,10 +1445,13 @@ background:
 
 <!-- LETTRE (OVERLAY) -->
 <div class="letter-overlay" id="letterOverlay">
-
   <div class="letter-card">
 
-<div class="arabic-block">
+<div class="corner corner-tl"></div>
+<div class="corner corner-tr"></div>
+
+    <!-- CONTENU DE LA LETTRE -->
+    <div class="arabic-block">
   <div class="arabic-bismillah">
     بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
   </div>
@@ -1404,29 +1471,27 @@ background:
     </div>
 
     <div class="letter-names">
-      Meriem <span>&</span> Lounes
+      Meriem <br></span><span>&</span><br> Lounes
     </div>
 
     <div class="letter-text">
       à célébrer notre union
     </div>
 
-    <div class="letter-date">
-      Samedi 7 février 2025
-    </div>
+<div class="letter-date" id="letterDate"></div>
 
-    <div class="letter-time" id="letterTime">
-      13h45
-    </div>
+<div class="letter-time" id="letterTime">13h45</div>
 
-    <div class="letter-divider">✦</div>
+<!-- ✅ AJOUT ICI -->
+<div id="letterAddress" class="letter-address"></div>
 
-    <div class="letter-footer" id="letterFooter">
-      La cérémonie civile sera suivie d’une réception
-    </div>
+<div class="separator"></div>
+<div id="letterFooter">
+  La cérémonie civile sera suivie d’une réception
+</div>
 
 <button class="letter-continue" onclick="continueToSite()">
-  Continuer
+  voir plus d'informations
 </button>
 
   </div>
@@ -1447,7 +1512,7 @@ background:
     <h2 class="section-title">Mairie du Blanc-Mesnil</h2>
 
     <div class="time-place">
-      Vendredi 7 février 2025 — 14h00<br>
+      Samedi 7 février 2025 — 14h00<br>
       1 Place Gabriel Péri
     </div>
 
@@ -1501,8 +1566,7 @@ background:
   <h2 class="section-title">Photo au parc</h2>
 
   <div class="time-place">
-    Rue Michel Ange<br>
-    93600 Aulnay-sous-Bois
+   📍 Rue Michel Ange, 93600 Aulnay-sous-Bois
   </div>
 
   <p class="time-place">
@@ -1527,11 +1591,11 @@ background:
 <div class="section section-anim salle-card">
 
   <div class="eyebrow">Réception</div>
-  <h2 class="section-title">Le Festif — Chambly</h2>
+  <h2 class="section-title">Le Festif - Chambly</h2>
 
   <div class="time-place">
-    À partir de 19h00<br>
-    1 Rue François Truffaut, 60230 Chambly
+    19h00<br>
+  📍  1 Rue François Truffaut, 60230 Chambly
   </div>
 
   <!-- IMAGE SALLE + LOGO -->
@@ -1545,7 +1609,7 @@ background:
 <h3 class="sub-title">Le repas</h3>
 
 <p class="time-place">
-  Entrées — Plat — Desserts
+  Cocktail d’accueil-  Entrées raffinées - Plat - Desserts
 </p>
 
 <div class="carousel auto-scroll">
@@ -1562,7 +1626,7 @@ background:
     <!-- ===================== -->
   <!-- COMMODITÉS -->
   <!-- ===================== -->
- <h3 class="sub-title">Commodités & activités</h3>
+ <h3 class="sub-title">Commodités</h3>
 
 <div class="carousel comod-carousel auto-scroll">
 
@@ -1640,54 +1704,39 @@ function openEnvelope(){
 
 function openLetter(){
 
-  const overlay = document.getElementById("letterOverlay");
-  // 🔥 force affichage réel
-  overlay.style.display = "flex";
-  overlay.offsetHeight; // reflow iOS
+  // ✅ appliquer la logique AU MOMENT DE L’OUVERTURE
+  applyInviteToLetter();
 
+  const overlay = document.getElementById("letterOverlay");
+
+  overlay.style.display = "flex";
+  overlay.offsetHeight;
   overlay.classList.add("show");
 
-const p = new URLSearchParams(location.search);
-
-if(p.get("invite")==="salle"){
-  const mairie = document.getElementById("mairie");
-  const parc = document.getElementById("parc");
-
-  if(mairie) mairie.style.display = "none";
-  if(parc) parc.style.display = "none";
-}
-
-const card = document.querySelector(".letter-card");
-if(card){
-  card.classList.remove("shine");
-  void card.offsetWidth; // reset animation
-  card.classList.add("shine");
+  const card = document.querySelector(".letter-card");
+  if(card){
+    card.classList.remove("shine");
+    void card.offsetWidth;
+    card.classList.add("shine");
+  }
 }
 
 
-}
 
 
 function continueToSite(){
+
   const overlay = document.getElementById("letterOverlay");
   overlay.style.display = "none";
 
   const content = document.getElementById("content");
   content.style.display = "block";
 
-  // 🔥 DÉMARRER LES CARROUSELS ICI
   requestAnimationFrame(() => {
     initCarousels();
   });
 }
 
-
-// Lien invité
-const p = new URLSearchParams(location.search);
-if(p.get("invite")==="salle"){
-  const mairie=document.getElementById("mairie");
-  if(mairie) mairie.style.display="none";
-}
 
 // Animation scroll
 const observer=new IntersectionObserver(entries=>{
@@ -1698,11 +1747,75 @@ const observer=new IntersectionObserver(entries=>{
 
 document.querySelectorAll(".section-anim")
   .forEach(el=>observer.observe(el));
+
+
+  
 </script>
 
 <audio id="waxSound" src="img/wax.mp3" preload="auto"></audio>
 
 <script>
+
+
+function applyInviteToLetter(){
+
+  const p = new URLSearchParams(location.search);
+  const invite = p.get("invite");
+
+  const time = document.getElementById("letterTime");
+  const date = document.getElementById("letterDate");
+  const footer = document.getElementById("letterFooter");
+  const address = document.getElementById("letterAddress");
+
+  if(invite === "salle"){
+
+    // 📅 Date & heure
+    if(date) date.textContent = "Samedi 7 février 2025";
+    if(time) time.textContent = "19h00";
+
+    // 📍 Adresse (salle uniquement)
+    if(address){
+      address.innerHTML = `
+        📍 <strong>Le Festif - Chambly</strong>
+      `;
+    }
+
+    // 📝 Texte
+    if(footer){
+      footer.textContent =
+        "Nous aurons le plaisir de vous accueillir pour la réception";
+    }
+
+    // 🚫 masquer mairie & parc
+    const mairie = document.getElementById("mairie");
+    const parc = document.getElementById("parc");
+    if(mairie) mairie.style.display = "none";
+    if(parc) parc.style.display = "none";
+
+  } else {
+
+    // 📅 Date & heure
+    if(date) date.textContent = "Samedi 7 février 2025";
+    if(time) time.textContent = "13h45";
+
+    // 📍 Mairie + salle
+    if(address){
+      address.innerHTML = `
+        📍 <strong>Mairie du Blanc-Mesnil</strong><br>
+        19h00 · 📍 <strong>Le Festif - Chambly</strong>
+      `;
+    }
+
+    // 📝 Texte
+    if(footer){
+      footer.textContent =
+        "La cérémonie civile sera suivie d’une réception";
+    }
+  }
+}
+
+
+
 function initCarousels(){
 
   const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -1756,4 +1869,5 @@ function initCarousels(){
 
 
 </body>
+
 </html>
