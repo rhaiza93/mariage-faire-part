@@ -1132,8 +1132,10 @@ background:
 .carousel{
   display:flex;
   gap:16px;
-  overflow-x:auto;
-  -webkit-overflow-scrolling:touch;
+  overflow-x: auto;              /* ✅ autorise le scroll */
+  -webkit-overflow-scrolling: touch; /* ✅ iOS smooth */
+  scroll-behavior: smooth;
+  touch-action: pan-x;
 }
 
 .carousel::-webkit-scrollbar{
@@ -1327,6 +1329,22 @@ background:
 .envelope.ready .seal{
   opacity: 1;
   pointer-events: auto;
+}
+
+.letter-names{
+  font-family:'Playfair Display', serif;
+  font-size: 2.6rem;
+  letter-spacing: 1px;
+  margin: 18px 0 6px;
+  text-align: center;
+
+  /* MÊME DORÉ QUE L’ARABE */
+  color: #a88b4f;
+
+  /* légère profondeur (comme l’arabe) */
+  text-shadow:
+    0 1px 0 rgba(255,255,255,.4),
+    0 2px 4px rgba(0,0,0,.15);
 }
 
 
@@ -1524,54 +1542,24 @@ background:
   <!-- ===================== -->
   <!-- TRAITEUR -->
   <!-- ===================== -->
-  <h3 class="sub-title">Le menu</h3>
+<h3 class="sub-title">Le repas</h3>
 
-  <!-- ENTRÉES -->
-  <div class="menu-block">
-    <h4>Entrées & mises en bouche</h4>
-    <p>
-Des entrées froides et chaudes seront proposées, mêlant salades composées, pastillas et verrines, pour débuter la réception avec convivialité.
-    </p>
+<p class="time-place">
+  Entrées — Plat — Desserts
+</p>
 
 <div class="carousel auto-scroll">
   <img src="img/amuse1.png">
   <img src="img/amuse2.png">
   <img src="img/amuse3.png">
   <img src="img/entree.png">
-</div>
-
-  </div>
-
-  <!-- PLAT -->
-  <div class="menu-block">
-    <h4>Plat</h4>
-    <p>
-Un tajine d’agneau aux pruneaux, mijoté lentement pour en révéler toutes les saveurs, sera servi avec des accompagnements traditionnels.
-    </p>
-
-<div class="menu-images single">
   <img src="img/plat.png">
-</div>
-
-  </div>
-
-  <!-- DESSERT -->
-  <div class="menu-block">
-    <h4>Desserts</h4>
-    <p>
-Pour clore la soirée, un assortiment de desserts et de fruits frais sera proposé, apportant une touche douce et conviviale à la réception.
-    </p>
-
-<div class="carousel auto-scroll">
   <img src="img/gateau.png">
   <img src="img/fruits.png">
-    <img src="img/fruits2.png">
+  <img src="img/fruits2.png">
 </div>
 
-
-  </div>
-
-  <!-- ===================== -->
+    <!-- ===================== -->
   <!-- COMMODITÉS -->
   <!-- ===================== -->
  <h3 class="sub-title">Commodités & activités</h3>
@@ -1581,7 +1569,7 @@ Pour clore la soirée, un assortiment de desserts et de fruits frais sera propos
 
   <div class="comod-item">
     <strong>Vestiaire invités</strong>
-    <p>Espace dédié pour se changer</p>
+    <p>Espace pour les femmes dédié pour se changer</p>
     <img src="img/vestiaire.png" alt="Vestiaire invités">
   </div>
 
@@ -1596,38 +1584,6 @@ Pour clore la soirée, un assortiment de desserts et de fruits frais sera propos
     <p>Présent tout au long de la réception</p>
     <img src="img/photo.png" alt="Photographe">
   </div>
-
-  <div class="comod-item">
-    <strong>DJ</strong>
-    <p>Animation musicale durant la soirée</p>
-    <img src="img/dj.png" alt="DJ">
-  </div>
-
-  <div class="comod-item">
-    <strong>Amaria</strong>
-    <p>Présentation traditionnelle dédiée aux mariés</p>
-    <img src="img/amaria.png" alt="Amaria">
-  </div>
-
-  <!-- DAKKA MARACHIA -->
-<div class="comod-item">
-  <strong>Dakka Marrakchia</strong>
-  <p>
-    Animation traditionnelle marocaine rythmant
-    l’entrée et les moments forts de la célébration.
-  </p>
-  <img src="img/darka.png" alt="Dakka Marrakchia">
-</div>
-
-<!-- DAMES DE CHŒUR -->
-<div class="comod-item">
-  <strong>Dames de chœur</strong>
-  <p>
-    Accompagnement musical et chants traditionnels
-    pour sublimer la cérémonie marocaine.
-  </p>
-  <img src="img/coeur.png" alt="Dames de chœur">
-</div>
 
   <div class="comod-item">
     <strong>Loge mariés</strong>
@@ -1749,21 +1705,36 @@ document.querySelectorAll(".section-anim")
 <script>
 function initCarousels(){
 
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
   document.querySelectorAll(".auto-scroll").forEach(carousel => {
 
     if (carousel.dataset.init) return;
     carousel.dataset.init = "true";
 
-    // 🔥 duplication pour boucle infinie
+    /* =========================
+       iOS → SCROLL MANUEL
+       ========================= */
+    if(isIOS){
+      carousel.style.overflowX = "auto";
+      carousel.style.webkitOverflowScrolling = "touch";
+      return;
+    }
+
+    /* =========================
+       DESKTOP / ANDROID → AUTO
+       ========================= */
+
+    // duplication pour boucle infinie
     carousel.innerHTML += carousel.innerHTML;
 
-    let speed = 0.6; // 🔥 PLUS GRAND = PLUS RAPIDE (0.4 doux / 0.8 rapide)
+    let speed = 0.6; // ajuste si besoin
     let raf;
 
     function smoothScroll(){
       carousel.scrollLeft += speed;
 
-      // reset invisible (aucun saut)
+      // reset invisible
       if (carousel.scrollLeft >= carousel.scrollWidth / 2) {
         carousel.scrollLeft = 0;
       }
@@ -1773,12 +1744,11 @@ function initCarousels(){
 
     smoothScroll();
 
-    // pause interactions (luxe UX)
-    carousel.addEventListener("touchstart", () => cancelAnimationFrame(raf));
+    // pause interactions
     carousel.addEventListener("mouseenter", () => cancelAnimationFrame(raf));
-
-    carousel.addEventListener("touchend", smoothScroll);
     carousel.addEventListener("mouseleave", smoothScroll);
+    carousel.addEventListener("touchstart", () => cancelAnimationFrame(raf));
+    carousel.addEventListener("touchend", smoothScroll);
   });
 }
 </script>
